@@ -59,6 +59,9 @@ header.top .wrap { padding-block: 16px; display: grid; gap: 12px; }
 .add { display: flex; gap: 8px; align-items: stretch; }
 .add textarea { flex: 1; min-width: 0; resize: vertical; min-height: 46px; max-height: 200px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
 .add textarea::placeholder { color: var(--muted); }
+.addbtns { display: flex; gap: 8px; }
+#pasteBtn { min-height: 46px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 0 14px; }
+#pasteBtn svg { width: 16px; height: 16px; }
 .btn { border: 0; border-radius: 10px; padding: 0 18px; min-height: 46px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .btn:hover { filter: brightness(1.08); }
 .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 500; min-height: 36px; padding: 0 12px; }
@@ -207,6 +210,7 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
   section.shelf { scroll-margin-top: 16px; }
   .toast { width: calc(100% - 32px); justify-content: space-between; }
   .add { flex-direction: column; }
+  .addbtns > * { flex: 1; justify-content: center; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .searchbar { max-width: none; flex-basis: 100%; }
 }
@@ -238,10 +242,13 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 11.19-10</span></div>
+    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 11.23-1</span></div>
     <form class="add" id="addForm">
       <textarea id="links" rows="1" placeholder="유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)"></textarea>
-      <button class="btn" type="submit">정리하기</button>
+      <div class="addbtns">
+        <button class="btn ghost" type="button" id="pasteBtn" title="복사해 둔 링크를 바로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>붙여넣기</button>
+        <button class="btn" type="submit">정리하기</button>
+      </div>
     </form>
     <div class="toolbar">
       <div class="seg" id="platformSeg" role="group" aria-label="플랫폼">
@@ -1319,6 +1326,21 @@ $("main").addEventListener("click", e => {
   offerUndo(`'${(it?.title || "링크").slice(0, 24)}' 삭제했어요`, before);
 });
 
+// 붙여넣기 버튼: 복사해 둔 링크를 읽어서 바로 저장 (처음 한 번 브라우저가 허용을 물어봐요)
+$("pasteBtn").addEventListener("click", async () => {
+  let t = "";
+  try { t = await navigator.clipboard.readText(); } catch {}
+  if (!t) {
+    $("links").focus();
+    status("복사한 내용을 읽지 못했어요. 브라우저가 '클립보드 허용'을 물어보면 허용을 눌러 주세요. 아니면 위 칸을 길게 눌러 붙여넣기 해 주세요.");
+    return;
+  }
+  if (!/(youtube\.com|youtu\.be|instagram\.com|instagr\.am)\//i.test(t)) {
+    status("복사한 내용에 유튜브·인스타 링크가 없어요. 유튜브나 인스타에서 '링크 복사'를 먼저 눌러 주세요.");
+    return;
+  }
+  addLinks(t);
+});
 $("addForm").addEventListener("submit", e => { e.preventDefault(); const t = $("links").value; $("links").value = ""; addLinks(t); });
 $("links").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("addForm").requestSubmit(); } });
 $("links").addEventListener("paste", () => setTimeout(() => { if (/https?:\/\//.test($("links").value)) $("addForm").requestSubmit(); }, 0));
