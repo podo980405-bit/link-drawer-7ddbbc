@@ -141,6 +141,10 @@ main .wrap { padding-block: 24px 64px; display: grid; gap: 36px; }
 .feat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .feat b { display: block; margin-bottom: 4px; font-size: 15px; }
 .feat p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--fg); opacity: .85; }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.gal figure { margin: 0; display: grid; gap: 6px; }
+.gal img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.gal figcaption { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .dsec ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; }
 .dsec .plain { font-size: 15.5px; line-height: 1.7; margin: 0; max-width: 70ch; }
 @media (max-width: 760px) { .dhero { grid-template-columns: 1fr; } }
@@ -286,7 +290,7 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-2</span></div>
+    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-3</span></div>
     <form class="add" id="addForm">
       <textarea id="links" rows="1" placeholder="유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)"></textarea>
       <div class="addbtns">
@@ -1205,12 +1209,13 @@ function openFromHash() {
       ${it.thumb ? `<a href="${esc(it.thumb)}" target="_blank" rel="noopener"><img src="${esc(it.thumb)}" alt="${esc(it.title)}"></a>` : ""}
       <div>
         <h1>${esc(a.title)}</h1>
-        <div class="src">${esc(a.sourceLabel || "")}${a.added ? ` · ${esc(a.added)} 정리` : ""}</div>
+        <div class="src">${esc(a.sourceLabel || "")}${a.added ? ` · ${esc(a.added.slice(0, 10))} 정리` : ""}</div>
         <p class="lead">${esc(a.summary || "")}</p>
         <div class="chips">${(a.tags || []).map(t => `<span class="chip-s">${esc(t)}</span>`).join("")}</div>
         ${a.source ? `<a class="btn" href="${esc(a.source)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">원본 보기</a>` : ""}
       </div>
     </section>
+    ${(a.gallery || []).length ? `<section class="dsec"><h2>장면 더 보기</h2><div class="gal">${a.gallery.map(g => `<figure><a href="designs/${esc(g.image)}" target="_blank" rel="noopener"><img src="designs/${esc(g.image)}" alt="${esc(g.caption || "")}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : ""}
     ${a.keyPoint ? `<section class="dsec"><h2>핵심 포인트</h2><div class="callout">${esc(a.keyPoint)}</div></section>` : ""}
     ${(a.colors || []).length ? `<section class="dsec"><h2>색감</h2><div class="palette">${a.colors.map(c => `<button class="sw" type="button" data-hex="${esc(c.hex)}" title="눌러서 색상 코드 복사"><span class="chipc" style="background:${esc(c.hex)}"></span><span><b>${esc(c.name)}</b><code>${esc(c.hex)}</code><p>${esc(c.role)}</p></span></button>`).join("")}</div></section>` : ""}
     ${(a.features || []).length ? `<section class="dsec"><h2>디자인 특징</h2><div class="feats">${a.features.map(f => `<div class="feat"><b>${esc(f.title)}</b><p>${esc(f.desc)}</p></div>`).join("")}</div></section>` : ""}
