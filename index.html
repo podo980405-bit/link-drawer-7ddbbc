@@ -155,11 +155,28 @@ main .wrap { padding-block: 24px 64px; display: grid; gap: 36px; }
 .cstrip { display: flex; height: 64px; border-radius: 9px; overflow: hidden; border: 1px solid rgba(0,0,0,.1); }
 .cstrip button { flex: 1; border: 0; cursor: pointer; display: flex; align-items: flex-end; padding: 6px; }
 .cstrip code { font-family: var(--font-num); font-size: 11px; background: rgba(255,255,255,.85); color: #222; padding: 1px 5px; border-radius: 4px; }
+.howto { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 4px; }
+.howto h2 { margin-bottom: 4px; }
+.howto h3 { margin: 14px 0 6px; font-size: 14.5px; color: var(--accent); }
+.howto ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; }
+.hsize { margin: 0; font-size: 15px; }
+.hsize b { margin-right: 8px; color: var(--accent); }
+.fonts { display: grid; gap: 6px; }
+.fonts div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 10px; font-size: 14.5px; }
+.fonts span { color: var(--muted); }
+.hbtns { display: flex; gap: 8px; flex-wrap: wrap; }
+.prompt { margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; font: 13px/1.6 ui-monospace, Consolas, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--muted); }
 .dsec ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; }
 .dsec .plain { font-size: 15.5px; line-height: 1.7; margin: 0; max-width: 70ch; }
 @media (max-width: 760px) { .dhero { grid-template-columns: 1fr; } }
 .spacetabs button { font-size: 14.5px; padding: 5px 16px; }
 .masonry { column-width: 230px; column-gap: 16px; }
+.masonry.wide { column-width: 300px; }
+.masonry.tall { column-width: 190px; }
+.dgroup { display: grid; gap: 12px; }
+.dgroup + .dgroup { margin-top: 8px; }
+.dgroup h2 { margin: 0; font-size: 18px; display: flex; align-items: baseline; gap: 8px; }
+.dgroup h2 .n { font-family: var(--font-num); color: var(--muted); font-size: 14px; font-weight: 500; }
 .masonry > .card { display: inline-flex; width: 100%; margin: 0 0 16px; break-inside: avoid; }
 .dcard .thumb { aspect-ratio: auto; min-height: 120px; }
 .dcard .thumb img { height: auto; }
@@ -300,7 +317,7 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-5</span></div>
+    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-7</span></div>
     <form class="add" id="addForm">
       <textarea id="links" rows="1" placeholder="유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)"></textarea>
       <div class="addbtns">
@@ -427,32 +444,22 @@ const YT_CAT = { 10: "음악", 20: "게임", 17: "운동·스포츠", 19: "여�
 // 직캠은 화면 방향으로 나눔: 쇼츠·릴스나 '세로'가 들어가면 세로, 아니면 가로
 const FANCAM = /직캠|fancam|fan cam|focus ?cam|페이스캠|face ?cam|세로캠|가로캠|입덕직캠|직찍/i;
 // 디자인 탭 분류
-const DESIGN_RULES = {
-  "로고·브랜딩": ["로고","logo","브랜딩","branding","brand identity","identity","아이덴티티","bi","ci","심볼","symbol","emblem"],
-  "포스터·편집": ["포스터","poster","편집디자인","editorial","매거진","magazine","브로슈어","brochure","리플렛","leaflet","레이아웃","layout","표지","cover","책","book","전단","flyer","인쇄","print"],
-  "웹·UI": ["ui","ux","웹디자인","web design","website","웹사이트","랜딩","landing","앱디자인","app design","dashboard","대시보드","figma","피그마","인터페이스","interface","프레이머","framer","반응형"],
-  "타이포·폰트": ["폰트","font","fonts","타이포","typography","typeface","서체","lettering","레터링","글꼴","type design"],
-  "일러스트": ["일러스트","illustration","illustrator","드로잉","drawing","캐릭터","character","그림","procreate","프로크리에이트"],
-  "사진·무드": ["사진","photo","photography","무드","mood","moodboard","무드보드","색감","color palette","palette","팔레트","컬러","color"],
-  "패키지": ["패키지","package","packaging","라벨","label","병","bottle"],
-  "영상·모션·3D": ["모션","motion","애니메이션","animation","3d","블렌더","blender","after effects","애프터이펙트","c4d","cinema 4d","렌더","render"]
-};
-const D_MATCHERS = Object.entries(DESIGN_RULES).map(([cat, words]) => [cat, words.map(w =>
-  /^[a-z0-9 .\/-]+$/i.test(w) ? new RegExp("(^|[^a-z0-9])" + reEsc(w) + "($|[^a-z0-9])", "i") : { test: t => t.includes(w) })]);
-function classifyDesign(text) {
-  const t = (text || "").toLowerCase();
-  let best = UNSORTED, score = 0;
-  for (const [cat, ms] of D_MATCHERS) {
-    const sc = ms.reduce((n, m) => n + (m.test(t) ? 1 : 0), 0);
-    if (sc > score) { score = sc; best = cat; }
-  }
-  return best;
+// 디자인 탭 분류: 이미지가 가로로 긴지 세로로 긴지
+const DESIGN_CATS = ["가로", "세로"];
+function designShapeGuess(it) {
+  if (it.kind === "쇼츠" || it.kind === "릴스") return "세로";
+  if (it.platform === "yt" && it.kind === "영상") return "가로";
+  return null; // 나머지는 대표 이미지를 불러온 뒤 비율로 정함
+}
+function classifyDesign(text, it) {
+  if (it && DESIGN_CATS.includes(it.category)) return it.category;
+  return (it && designShapeGuess(it)) || UNSORTED;
 }
 
 // AI 도구 이름이 나오면 일반 IT·테크보다 우선
 const AI_TOOLS = ["클로드", "코덱스", "제미나이", "ComfyUI"];
 function classify(text, ytCat, it) {
-  if (it && it.space === "design") return classifyDesign(text);
+  if (it && it.space === "design") return classifyDesign(text, it);
   const t = (text || "").toLowerCase();
   if (FANCAM.test(t)) return "음악"; // 직캠은 음악으로. 가로/세로는 카테고리 안에서 자동으로 나눔
   const hint = YT_CAT[ytCat];
@@ -1235,6 +1242,16 @@ function openFromHash() {
     ${(a.combos || []).length ? `<section class="dsec"><h2>색 조합</h2><div class="combos">${a.combos.map(k => `<div class="combo"><div class="cstrip">${k.colors.map(h => `<button type="button" data-hex="${esc(h)}" style="background:${esc(h)}" title="${esc(h)} 복사"><code>${esc(h)}</code></button>`).join("")}</div><b>${esc(k.name)}</b><p>${esc(k.desc)}</p></div>`).join("")}</div></section>` : ""}
     ${(a.features || []).length ? `<section class="dsec"><h2>디자인 특징</h2><div class="feats">${a.features.map(f => `<div class="feat"><b>${esc(f.title)}</b><p>${esc(f.desc)}</p></div>`).join("")}</div></section>` : ""}
     ${a.impression ? `<section class="dsec"><h2>전체 인상</h2><p class="plain">${esc(a.impression)}</p></section>` : ""}
+    ${a.howto ? `<section class="dsec howto"><h2>사용 방법</h2>
+      ${a.howto.size ? `<p class="hsize"><b>권장 크기</b> ${esc(a.howto.size)}</p>` : ""}
+      ${(a.howto.steps || []).length ? `<h3>만드는 순서</h3><ol>${a.howto.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+      ${(a.howto.fonts || []).length ? `<h3>비슷한 무료 글꼴</h3><div class="fonts">${a.howto.fonts.map(f => `<div><span>${esc(f.use)}</span><b>${esc(f.font)}</b></div>`).join("")}</div>` : ""}
+      ${(a.howto.tips || []).length ? `<h3>지켜야 할 점</h3><ul>${a.howto.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      <h3>바로 쓰기</h3>
+      <div class="hbtns">${(a.colors || []).length ? `<button class="btn ghost" type="button" data-copytext="${esc(a.colors.map(c => `${c.name} ${c.hex}`).join("\n"))}" data-done="팔레트를 복사했어요">팔레트 전체 복사 (${a.colors.length}색)</button>` : ""}
+      ${a.howto.prompt ? `<button class="btn ghost" type="button" data-copytext="${esc(a.howto.prompt)}" data-done="AI 이미지 프롬프트를 복사했어요">AI 이미지 프롬프트 복사</button>` : ""}</div>
+      ${a.howto.prompt ? `<pre class="prompt">${esc(a.howto.prompt)}</pre>` : ""}
+    </section>` : ""}
     ${(a.apply || []).length ? `<section class="dsec"><h2>포트폴리오에 적용한다면</h2><ul>${a.apply.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
   </div>`;
   box.hidden = false; box.scrollTop = 0; document.body.style.overflow = "hidden";
@@ -1247,26 +1264,25 @@ function closeDetail() {
 window.addEventListener("hashchange", openFromHash);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("detail").hidden) closeDetail(); });
 $("detail").addEventListener("click", async e => {
+  const cb = e.target.closest("[data-copytext]");
+  if (cb) {
+    try { await navigator.clipboard.writeText(cb.dataset.copytext); status(cb.dataset.done); const o = cb.textContent; cb.textContent = "복사됨 ✓"; setTimeout(() => { cb.textContent = o; }, 1400); }
+    catch { status("복사가 막혔어요. 아래 글을 길게 눌러 복사해 주세요."); }
+    return;
+  }
   const sw = e.target.closest("[data-hex]"); if (!sw) return;
   try { await navigator.clipboard.writeText(sw.dataset.hex); status(`색상 코드 ${sw.dataset.hex}를 복사했어요`); } catch { status(`색상 코드: ${sw.dataset.hex}`); }
   const code = sw.querySelector("code"), old = code.textContent; code.textContent = "복사됨"; setTimeout(() => { code.textContent = old; }, 1200);
 });
 
 // ---- 디자인 탭: 핀터레스트처럼 사진 위주 바둑판 ----
-function designCategories() {
-  const set = new Set(Object.keys(DESIGN_RULES));
-  items.filter(i => i.space === "design").forEach(i => set.add(i.category));
-  analyses.forEach(i => set.add(i.category));
-  set.delete(UNSORTED);
-  return [...set, UNSORTED];
-}
+function designCategories() { return [...DESIGN_CATS, UNSORTED]; }
 function renderDesign(main, mine, q) {
   mine = [...analyses, ...mine].sort((a, b) => (b.added || 0) - (a.added || 0));
   $("total").textContent = mine.length ? `${mine.length}개` : "";
   const list = mine.filter(i => !q || q.split(/\s+/).every(w => SCOPE_TEXT[scope](i).toLowerCase().includes(w)));
   const opts = designCategories();
-  const groups = opts.map(c => [c, list.filter(i => i.category === c)]).filter(([, v]) => v.length)
-    .sort((a, b) => (a[0] === UNSORTED) - (b[0] === UNSORTED) || b[1].length - a[1].length);
+  const groups = opts.map(c => [c, list.filter(i => i.category === c)]).filter(([, v]) => v.length);
   if (catFilter !== "all" && !groups.some(([c]) => c === catFilter)) catFilter = "all";
   fillCatMenu(groups, list.length, 0);
   if (!mine.length) {
@@ -1275,9 +1291,10 @@ function renderDesign(main, mine, q) {
     return;
   }
   if (!list.length) { main.innerHTML = `<div class="empty"><strong>'${esc(query.trim())}'에 맞는 디자인이 없어요</strong></div>`; return; }
-  const shown = catFilter === "all" ? list : list.filter(i => i.category === catFilter);
+  const shown = catFilter === "all" ? groups : groups.filter(([c]) => c === catFilter);
   main.innerHTML = (q ? `<div class="found">'${esc(query.trim())}' 검색 결과 <b>${list.length}</b>개</div>` : "") +
-    `<div class="masonry">${shown.map(i => i.readonly ? anaCard(i) : dcard(i, opts)).join("")}</div>`;
+    shown.map(([c, v]) => `<section class="dgroup"><h2>${esc(c)} <span class="n">${v.length}</span></h2>
+      <div class="masonry ${c === "세로" ? "tall" : c === "가로" ? "wide" : ""}">${v.map(i => i.readonly ? anaCard(i) : dcard(i, opts)).join("")}</div></section>`).join("");
   main.querySelectorAll(".desc").forEach(fit);
 }
 function dcard(i, opts) {
@@ -1296,12 +1313,23 @@ function dcard(i, opts) {
       <div class="row">
         <select data-act="cat" aria-label="디자인 분류">
           ${opts.map(c => `<option${c === i.category ? " selected" : ""}>${esc(c)}</option>`).join("")}
-          <option value="__new">+ 새 분류…</option>
         </select>
         <button class="copy" type="button" data-act="copy" aria-label="링크 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>링크 복사</span></button>
       </div>
     </div></article>`;
 }
+// 대표 이미지를 불러오면 비율을 보고 가로/세로로 (직접 고른 건 그대로)
+let shapeTimer = 0;
+document.addEventListener("load", e => {
+  const img = e.target;
+  if (img.tagName !== "IMG" || !img.closest?.(".dcard:not(.ana) .thumb") || !img.naturalWidth) return;
+  const it = find(img.closest(".card").dataset.key);
+  if (!it || it.space !== "design" || (it.manual && DESIGN_CATS.includes(it.category))) return;
+  const want = designShapeGuess(it) || (img.naturalWidth >= img.naturalHeight ? "가로" : "세로");
+  if (it.category === want) return;
+  it.category = want;
+  clearTimeout(shapeTimer); shapeTimer = setTimeout(() => { save(); render(); }, 300);
+}, true);
 function paintSpace() {
   document.querySelectorAll("#spaceSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.space === space)));
   $("platformSeg").hidden = space === "design";
@@ -1804,6 +1832,10 @@ try {
     localStorage.setItem(KEY + ":rules", "ai2");
   }
 } catch {}
+for (const it of items) if (it.space === "design" && !DESIGN_CATS.includes(it.category)) {
+  const g = designShapeGuess(it); const c = g || UNSORTED;
+  if (it.category !== c) { it.category = c; it.manual = false; changed = true; }
+}
 try {
   if (localStorage.getItem(KEY + ":fancam") !== "2") {
     for (const it of items) if (normalizeCat(it)) changed = true;

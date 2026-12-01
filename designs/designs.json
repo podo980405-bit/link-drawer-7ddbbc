@@ -7,7 +7,7 @@
       "image": "bad-girl.jpg",
       "source": "https://www.youtube.com/watch?v=u97anYjUx6M",
       "sourceLabel": "YouTube 영상",
-      "category": "일러스트",
+      "category": "가로",
       "tags": [
         "레트로",
         "Y2K",
@@ -155,7 +155,40 @@
           "desc": "밝은 피부·여백과 짙은 그림자를 짝지어 명암을 만들어요. 같은 핑크 계열 안에서 입체감을 주는 방법이에요."
         }
       ],
-      "ratioNote": "밝은 면(오프화이트·아이보리·연보라)이 절반쯤, 핑크 계열이 4분의 1, 어두운 선·그림자가 나머지를 차지해요. 밝은 바탕이 넓어서 검정 선이 더 강하게 보여요."
+      "ratioNote": "밝은 면(오프화이트·아이보리·연보라)이 절반쯤, 핑크 계열이 4분의 1, 어두운 선·그림자가 나머지를 차지해요. 밝은 바탕이 넓어서 검정 선이 더 강하게 보여요.",
+      "howto": {
+        "size": "가로 16:9 (예: 1920×1080, 유튜브 썸네일은 1280×720)",
+        "steps": [
+          "배경을 연보라(#d1abfb)로 채우고, 그 위에 흰 격자선(간격 40~60px, 두께 1~2px)을 깔아요.",
+          "옛날 컴퓨터 창을 만들어요: 오프화이트(#fdf3f0) 사각형 + 위쪽 제목 표시줄(높이 약 28px, 핑크나 보라) + 오른쪽 끝 □ ✕ 버튼, 전체에 검정 2~3px 테두리.",
+          "창을 크기가 다르게 3~4개 만들어 살짝씩 겹쳐 놓아요. 가장 큰 창이 화면의 절반 이상을 차지하게 해요.",
+          "주인공 그림(사진)은 가장 큰 창에 크게, 보조 그림은 작은 창에 작게 넣어요.",
+          "큰 제목은 굵은 산세리프를 10~12° 기울여 차콜(#373636)로 쓰고, 크림색(#f8e8f0) 두꺼운 테두리(6~10px)를 둘러요.",
+          "픽셀 장식(박쥐 날개, 화살표, 반짝이)과 픽셀 글꼴 라벨을 몇 군데 붙여요.",
+          "마지막으로 화면 전체에 노이즈를 살짝(3~5%) 얹어 오래된 화면 느낌을 내요. 포토샵은 필터 → 노이즈 추가, 피그마는 노이즈 플러그인을 쓰면 돼요."
+        ],
+        "fonts": [
+          {
+            "use": "큰 제목",
+            "font": "Anton (구글 폰트) 기울임, 한글은 검은고딕(Black Han Sans)"
+          },
+          {
+            "use": "픽셀 라벨",
+            "font": "갈무리(Galmuri), 둥근모꼴, 영문은 Press Start 2P"
+          },
+          {
+            "use": "손글씨 문구",
+            "font": "나눔손글씨 펜(Nanum Pen Script)"
+          }
+        ],
+        "tips": [
+          "색 비율: 밝은 바탕(오프화이트·아이보리·연보라) 약 50%, 핑크 계열 약 25%, 어두운 선·그림자 약 20%.",
+          "검정 윤곽선 두께를 모든 창과 그림에서 똑같이 맞춰야 한 세트처럼 보여요.",
+          "레드핑크(#f94778)는 버튼처럼 1~2곳에만 써요. 많이 쓰면 강조 효과가 사라져요.",
+          "창이 많아도 제목 주변은 비워 둬야 글자가 읽혀요."
+        ],
+        "prompt": "retro Windows 98 style UI windows collage, layered program windows with title bars and close buttons, anime girl with hot pink hair and small black horns, pastel pink and lavender palette, white grid background, thick black outlines, bold italic title text with cream outline, pixel art bat wings and sparkles, subtle film grain, 16:9"
+      }
     },
     {
       "id": "villain-alert",
@@ -174,7 +207,7 @@
       ],
       "source": "https://www.youtube.com/watch?v=P_oxx3_VpIY",
       "sourceLabel": "YouTube · 유즈하 리코 YUZUHA RIKO",
-      "category": "영상·모션·3D",
+      "category": "가로",
       "tags": [
         "경고 테이프",
         "민트·네이비",
@@ -344,7 +377,41 @@
         }
       ],
       "ratioNote": "어두운 네이비·틸이 약 30%, 민트·라임 계열이 약 35%로 밝고 어두운 면이 거의 반반이에요. 핑크·보라는 15% 정도로 아껴 써서 포인트가 돼요.",
-      "note": "영상은 재생해서 볼 수 없어서, 썸네일과 영상 속 장면 3컷을 보고 정리했어요."
+      "note": "영상은 재생해서 볼 수 없어서, 썸네일과 영상 속 장면 3컷을 보고 정리했어요.",
+      "howto": {
+        "size": "가로 16:9 (예: 1920×1080). 영상이면 위아래 검은 레터박스(화면 높이의 약 6%씩)를 더해요.",
+        "steps": [
+          "딥 네이비(#30366a) 배경 위에 민트 체커보드 무늬를 투명도 20~30%로 깔아요.",
+          "주의 테이프 띠를 만들어요: 민트(#7ad7af)와 네이비 사선 줄무늬(45°, 줄 폭 똑같이) + 'WARNING' 반복 글자 + ⚠ 표지.",
+          "테이프 띠 3~5개를 서로 다른 각도로 화면을 가로지르게 겹쳐요. 가운데 주인공 자리는 비워 둬요.",
+          "화면 가장자리에서 가운데로 모이는 흰색·민트색 집중선을 넣어요.",
+          "주인공(캐릭터·사진·제품)을 테이프 사이에 놓고 두꺼운 흰 테두리(12~20px)를 둘러 스티커처럼 만들어요.",
+          "핫핑크(#fd7be9) 하트·아이콘을 아주 조금, 레몬 옐로(#effda8) 망점 그림자를 군데군데 넣어요.",
+          "아래쪽에 매직 퍼플(#ba64b7) 테이프를 하나 더 두르고 한글 제목을 써요.",
+          "영상이라면 박자에 맞춰 '까닥' 같은 의성어를 크게 띄우고, HP 바·게임 버튼 같은 UI를 얹어요."
+        ],
+        "fonts": [
+          {
+            "use": "WARNING 테이프 글자",
+            "font": "Archivo Black 또는 Bebas Neue (구글 폰트)"
+          },
+          {
+            "use": "한글 제목·의성어",
+            "font": "검은고딕(Black Han Sans), 주아(Jua)"
+          },
+          {
+            "use": "게임 UI 숫자",
+            "font": "갈무리(Galmuri11)"
+          }
+        ],
+        "tips": [
+          "테이프는 화면을 가려도 되지만 주인공 얼굴(핵심)은 절대 가리지 않게 해요.",
+          "핫핑크는 화면의 3% 이하로만. 하트 몇 개면 충분해요.",
+          "스티커 흰 테두리 두께는 모든 오브젝트에서 똑같이 맞춰요.",
+          "밝은 민트 계열과 어두운 네이비 계열을 거의 반반으로 두면 이 리듬이 살아나요."
+        ],
+        "prompt": "pop anime illustration, caution tape stripes in mint green and navy crossing the frame at different angles, repeated WARNING text and warning signs, cute girl with green hair peeking between the tapes with surprised face, thick white sticker outline, pink heart hairpin, halftone dots, checkerboard background, speed lines, hyperpop style, 16:9"
+      }
     },
     {
       "id": "twisted-nerd",
@@ -352,7 +419,7 @@
       "title": "어그러진 너드 생존기 — 다크 퍼플 글리치 × 너드 책상 오브제 포스터",
       "image": "twisted-nerd.jpg",
       "sourceLabel": "보내 주신 이미지",
-      "category": "포스터·편집",
+      "category": "세로",
       "tags": [
         "웹소설 표지",
         "세로 포스터",
@@ -517,7 +584,41 @@
           "desc": "위(모니터·경고), 가운데(제목), 아래(안경·키보드)의 3단으로 나누고 제목을 정확히 가운데에 둔 세로 표지 구도예요."
         }
       ],
-      "impression": "어둡고 긴장감 있지만 유머가 섞여 있어요. 밤샘·마감·버그 같은 너드의 일상을 생존물처럼 과장한 분위기로, 웹소설·웹툰 표지에서 볼 수 있는 '현대물 + 다크 판타지' 감성이에요."
+      "impression": "어둡고 긴장감 있지만 유머가 섞여 있어요. 밤샘·마감·버그 같은 너드의 일상을 생존물처럼 과장한 분위기로, 웹소설·웹툰 표지에서 볼 수 있는 '현대물 + 다크 판타지' 감성이에요.",
+      "howto": {
+        "size": "세로 2:3 (예: 1024×1536, 표지·포스터용)",
+        "steps": [
+          "배경을 잉크 블랙(#060914)에서 미드나잇 네이비(#161931)로 이어지는 어두운 그라데이션으로 칠해요. 위쪽을 더 어둡게 해요.",
+          "화면을 위·가운데·아래 3단으로 나눠요. 가운데는 제목 자리로 비워 둬요.",
+          "아래쪽 1/3에 크고 가까운 사물(안경, 키보드 등), 위쪽에 작고 먼 사물(모니터, 메모)을 배치해 원근을 줘요.",
+          "모든 빛(림라이트, 반사광, 백라이트)을 바이올렛 네온(#b977f9) 한 색으로 통일해요.",
+          "제목은 흰 붓글씨 2줄(#d5dae5) 사이에 핵심 단어 하나만 보라 그라데이션 굵은 고딕으로 넣어요.",
+          "핵심 단어에 글리치를 넣어요: 가로로 3~5줄 잘라 좌우로 살짝 밀고, 시안(#95e6f9)·마젠타(#df54b3)를 2~4px 어긋나게 겹쳐요.",
+          "제목 둘레에 점선 사각형, 심전도 선, 얇은 빛의 타원 궤도를 둘러요.",
+          "구겨진 종이, 빨간 X 표시, 커피 자국, 낙서 같은 작은 디테일로 이야기를 더해요."
+        ],
+        "fonts": [
+          {
+            "use": "붓글씨 제목",
+            "font": "동해독도(East Sea Dokdo), 나눔손글씨 붓(Nanum Brush Script)"
+          },
+          {
+            "use": "핵심 단어(글리치)",
+            "font": "검은고딕(Black Han Sans), 프리텐다드 Black"
+          },
+          {
+            "use": "모니터 속 코드",
+            "font": "D2Coding"
+          }
+        ],
+        "tips": [
+          "밝은 요소(흰 글자 + 네온)는 다 합쳐 화면의 10% 이하로. 그래야 어둠 속에서 빛나 보여요.",
+          "제목 바로 뒤 배경은 어둡고 단순하게 비워 둬요.",
+          "빛 색은 보라 한 가지만. 시안·마젠타는 글리치 효과에만 써요.",
+          "사물이 많아도 모두 같은 보라 조명을 받으면 하나의 장면으로 묶여 보여요."
+        ],
+        "prompt": "dark moody book cover, messy nerd desk at night, broken glasses, mechanical keyboard with purple backlight and space invader keycap, crumpled graph paper with red X marks, sticky notes, energy drink can, glitching monitor with warning sign, deep navy and dusty purple palette, purple neon rim light, empty dark space in the center for a title, vertical 2:3 poster"
+      }
     }
   ]
 }
