@@ -123,7 +123,7 @@ main .wrap { padding-block: 24px 64px; display: grid; gap: 36px; }
 .dtop .btn { min-height: 38px; }
 .dtop .crumb { color: var(--muted); font-size: 13px; }
 .dhero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.dhero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+.dhero img { width: 100%; max-height: 78vh; object-fit: contain; background: var(--surface); border-radius: 14px; border: 1px solid var(--line); }
 .dhero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
 .dhero .lead { font-size: 16px; line-height: 1.65; margin: 0 0 14px; }
 .dhero .src { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
@@ -300,7 +300,7 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-4</span></div>
+    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-5</span></div>
     <form class="add" id="addForm">
       <textarea id="links" rows="1" placeholder="유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)"></textarea>
       <div class="addbtns">
@@ -1229,9 +1229,9 @@ function openFromHash() {
     ${(a.gallery || []).length ? `<section class="dsec"><h2>장면 더 보기</h2><div class="gal">${a.gallery.map(g => `<figure><a href="designs/${esc(g.image)}" target="_blank" rel="noopener"><img src="designs/${esc(g.image)}" alt="${esc(g.caption || "")}" loading="lazy"></a>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : ""}
     ${a.keyPoint ? `<section class="dsec"><h2>핵심 포인트</h2><div class="callout">${esc(a.keyPoint)}</div></section>` : ""}
     ${(a.colors || []).length ? `<section class="dsec"><h2>색감</h2>
-      ${a.colors.some(c => c.share) ? `<div class="ratio" aria-label="화면에서 각 색이 차지하는 대략적인 비율">${a.colors.filter(c => c.share).map(c => `<i style="flex:${c.share};background:${esc(c.hex)}" title="${esc(c.name)} 약 ${c.share}%"></i>`).join("")}</div>
+      ${a.colors.some(c => c.share) ? `<div class="ratio" aria-label="화면에서 각 색이 차지하는 대략적인 비율">${a.colors.filter(c => c.share).map(c => `<i style="flex:${c.share};background:${esc(c.hex)}" title="${esc(c.name)} ${c.share < 1 ? "1% 미만" : `약 ${Math.round(c.share)}%`}"></i>`).join("")}</div>
       <p class="rnote">${esc(a.ratioNote || "막대는 화면에서 각 색이 차지하는 대략적인 넓이예요.")}</p>` : ""}
-      <div class="palette">${a.colors.map(c => `<button class="sw" type="button" data-hex="${esc(c.hex)}" title="눌러서 색상 코드 복사"><span class="chipc" style="background:${esc(c.hex)}"></span><span><b>${esc(c.name)}</b><code>${esc(c.hex)}</code>${c.share ? `<em>약 ${c.share}%</em>` : ""}<p>${esc(c.role)}</p></span></button>`).join("")}</div></section>` : ""}
+      <div class="palette">${a.colors.map(c => `<button class="sw" type="button" data-hex="${esc(c.hex)}" title="눌러서 색상 코드 복사"><span class="chipc" style="background:${esc(c.hex)}"></span><span><b>${esc(c.name)}</b><code>${esc(c.hex)}</code>${c.share ? `<em>${c.share < 1 ? "1% 미만" : `약 ${Math.round(c.share)}%`}</em>` : ""}<p>${esc(c.role)}</p></span></button>`).join("")}</div></section>` : ""}
     ${(a.combos || []).length ? `<section class="dsec"><h2>색 조합</h2><div class="combos">${a.combos.map(k => `<div class="combo"><div class="cstrip">${k.colors.map(h => `<button type="button" data-hex="${esc(h)}" style="background:${esc(h)}" title="${esc(h)} 복사"><code>${esc(h)}</code></button>`).join("")}</div><b>${esc(k.name)}</b><p>${esc(k.desc)}</p></div>`).join("")}</div></section>` : ""}
     ${(a.features || []).length ? `<section class="dsec"><h2>디자인 특징</h2><div class="feats">${a.features.map(f => `<div class="feat"><b>${esc(f.title)}</b><p>${esc(f.desc)}</p></div>`).join("")}</div></section>` : ""}
     ${a.impression ? `<section class="dsec"><h2>전체 인상</h2><p class="plain">${esc(a.impression)}</p></section>` : ""}
