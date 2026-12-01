@@ -109,6 +109,41 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 
 main .wrap { padding-block: 24px 64px; display: grid; gap: 36px; }
 .spacetabs { margin-left: 6px; }
+/* 분석 카드 + 상세 화면 */
+.badge.ana { background: var(--accent); }
+.dcard.ana .title-ro { font-weight: 700; font-size: 14px; line-height: 1.4; }
+.dcard.ana .sum { font-size: 13px; line-height: 1.5; color: var(--fg); opacity: .85; }
+.dcard.ana .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip-s { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.mini-pal { display: flex; height: 8px; border-radius: 4px; overflow: hidden; }
+.mini-pal i { flex: 1; }
+.detail { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+.detail .dwrap { max-width: 1100px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 28px; }
+.dtop { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; background: var(--bg); padding-block: 8px; z-index: 2; }
+.dtop .btn { min-height: 38px; }
+.dtop .crumb { color: var(--muted); font-size: 13px; }
+.dhero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.dhero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+.dhero h1 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 30px); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.dhero .lead { font-size: 16px; line-height: 1.65; margin: 0 0 14px; }
+.dhero .src { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.dhero .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.dsec h2 { margin: 0 0 12px; font-size: 18px; }
+.callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 14px 16px; border-radius: 0 12px 12px 0; font-size: 15.5px; line-height: 1.65; }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.sw { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.sw:hover { border-color: var(--accent); }
+.sw .chipc { width: 56px; height: 56px; border-radius: 10px; border: 1px solid rgba(0,0,0,.12); }
+.sw b { font-size: 14px; }
+.sw code { font-family: var(--font-num); font-size: 12px; color: var(--muted); margin-left: 6px; }
+.sw p { margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.feat b { display: block; margin-bottom: 4px; font-size: 15px; }
+.feat p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--fg); opacity: .85; }
+.dsec ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.6; }
+.dsec .plain { font-size: 15.5px; line-height: 1.7; margin: 0; max-width: 70ch; }
+@media (max-width: 760px) { .dhero { grid-template-columns: 1fr; } }
 .spacetabs button { font-size: 14.5px; padding: 5px 16px; }
 .masonry { column-width: 230px; column-gap: 16px; }
 .masonry > .card { display: inline-flex; width: 100%; margin: 0 0 16px; break-inside: avoid; }
@@ -251,7 +286,7 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-1</span></div>
+    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-2</span></div>
     <form class="add" id="addForm">
       <textarea id="links" rows="1" placeholder="유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)"></textarea>
       <div class="addbtns">
@@ -336,6 +371,7 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 </header>
 
 <main><div class="wrap" id="main"></div></main>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="디자인 분석" hidden></div>
 <div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="undoBtn">되돌리기</button></div>
 
 <script>
@@ -1125,14 +1161,88 @@ function rowNav(g) {
   l.disabled = g.scrollLeft <= 2;
   r.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 2;
 }
+// ---- 디자인 분석 (Claude가 정리해서 저장소의 designs/designs.json에 올린 것) ----
+let analyses = [];
+async function loadAnalyses() {
+  try {
+    const r = await fetch("designs/designs.json", { cache: "no-cache" });
+    if (!r.ok) return;
+    const d = await r.json();
+    analyses = (d.items || []).map(a => ({
+      platform: "ana", id: a.id, space: "design", url: a.source || "", title: a.title, author: a.sourceLabel || "디자인 분석",
+      kind: "분석", thumb: a.image ? "designs/" + a.image : "", category: a.category || UNSORTED,
+      desc: a.summary || "", added: Date.parse(a.added) || 0, analysis: a, readonly: true
+    }));
+    if (space === "design") render();
+    openFromHash();
+  } catch {}
+}
+function anaCard(i) {
+  const a = i.analysis;
+  return `<article class="card dcard ana" data-key="${esc(keyOf(i))}">
+    <a class="thumb" href="#a-${esc(i.id)}" aria-label="${esc(i.title)} 분석 보기">
+      ${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy" data-fallback>` : `<span class="ph dph">분석</span>`}
+      <span class="badge ana">분석</span>
+    </a>
+    <div class="body">
+      ${(a.colors || []).length ? `<div class="mini-pal" aria-hidden="true">${a.colors.slice(0, 8).map(c => `<i style="background:${esc(c.hex)}"></i>`).join("")}</div>` : ""}
+      <div class="title-ro">${esc(i.title)}</div>
+      <div class="sum">${esc(i.desc)}</div>
+      <div class="chips"><span class="chip-s">${esc(i.category)}</span>${(a.tags || []).slice(0, 3).map(t => `<span class="chip-s" style="background:var(--bg);color:var(--muted)">${esc(t)}</span>`).join("")}</div>
+      <div class="row"><a class="copy" href="#a-${esc(i.id)}" style="text-decoration:none">분석 보기 →</a>${i.url ? `<button class="copy" type="button" data-act="copy" aria-label="원본 링크 복사"><span>링크 복사</span></button>` : ""}</div>
+    </div></article>`;
+}
+function openFromHash() {
+  const m = location.hash.match(/^#a-(.+)$/);
+  const box = $("detail");
+  if (!m) { if (!box.hidden) { box.hidden = true; document.body.style.overflow = ""; } return; }
+  const it = analyses.find(x => x.id === decodeURIComponent(m[1]));
+  if (!it) return;
+  const a = it.analysis;
+  box.innerHTML = `<div class="dwrap">
+    <div class="dtop"><button class="btn ghost" type="button" id="dClose">← 디자인 목록</button><span class="crumb">${esc(it.category)}</span></div>
+    <section class="dhero">
+      ${it.thumb ? `<a href="${esc(it.thumb)}" target="_blank" rel="noopener"><img src="${esc(it.thumb)}" alt="${esc(it.title)}"></a>` : ""}
+      <div>
+        <h1>${esc(a.title)}</h1>
+        <div class="src">${esc(a.sourceLabel || "")}${a.added ? ` · ${esc(a.added)} 정리` : ""}</div>
+        <p class="lead">${esc(a.summary || "")}</p>
+        <div class="chips">${(a.tags || []).map(t => `<span class="chip-s">${esc(t)}</span>`).join("")}</div>
+        ${a.source ? `<a class="btn" href="${esc(a.source)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">원본 보기</a>` : ""}
+      </div>
+    </section>
+    ${a.keyPoint ? `<section class="dsec"><h2>핵심 포인트</h2><div class="callout">${esc(a.keyPoint)}</div></section>` : ""}
+    ${(a.colors || []).length ? `<section class="dsec"><h2>색감</h2><div class="palette">${a.colors.map(c => `<button class="sw" type="button" data-hex="${esc(c.hex)}" title="눌러서 색상 코드 복사"><span class="chipc" style="background:${esc(c.hex)}"></span><span><b>${esc(c.name)}</b><code>${esc(c.hex)}</code><p>${esc(c.role)}</p></span></button>`).join("")}</div></section>` : ""}
+    ${(a.features || []).length ? `<section class="dsec"><h2>디자인 특징</h2><div class="feats">${a.features.map(f => `<div class="feat"><b>${esc(f.title)}</b><p>${esc(f.desc)}</p></div>`).join("")}</div></section>` : ""}
+    ${a.impression ? `<section class="dsec"><h2>전체 인상</h2><p class="plain">${esc(a.impression)}</p></section>` : ""}
+    ${(a.apply || []).length ? `<section class="dsec"><h2>포트폴리오에 적용한다면</h2><ul>${a.apply.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+  </div>`;
+  box.hidden = false; box.scrollTop = 0; document.body.style.overflow = "hidden";
+  $("dClose").onclick = closeDetail; $("dClose").focus();
+}
+function closeDetail() {
+  if (/^#a-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  openFromHash();
+}
+window.addEventListener("hashchange", openFromHash);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("detail").hidden) closeDetail(); });
+$("detail").addEventListener("click", async e => {
+  const sw = e.target.closest("[data-hex]"); if (!sw) return;
+  try { await navigator.clipboard.writeText(sw.dataset.hex); status(`색상 코드 ${sw.dataset.hex}를 복사했어요`); } catch { status(`색상 코드: ${sw.dataset.hex}`); }
+  const code = sw.querySelector("code"), old = code.textContent; code.textContent = "복사됨"; setTimeout(() => { code.textContent = old; }, 1200);
+});
+
 // ---- 디자인 탭: 핀터레스트처럼 사진 위주 바둑판 ----
 function designCategories() {
   const set = new Set(Object.keys(DESIGN_RULES));
   items.filter(i => i.space === "design").forEach(i => set.add(i.category));
+  analyses.forEach(i => set.add(i.category));
   set.delete(UNSORTED);
   return [...set, UNSORTED];
 }
 function renderDesign(main, mine, q) {
+  mine = [...analyses, ...mine].sort((a, b) => (b.added || 0) - (a.added || 0));
+  $("total").textContent = mine.length ? `${mine.length}개` : "";
   const list = mine.filter(i => !q || q.split(/\s+/).every(w => SCOPE_TEXT[scope](i).toLowerCase().includes(w)));
   const opts = designCategories();
   const groups = opts.map(c => [c, list.filter(i => i.category === c)]).filter(([, v]) => v.length)
@@ -1147,7 +1257,7 @@ function renderDesign(main, mine, q) {
   if (!list.length) { main.innerHTML = `<div class="empty"><strong>'${esc(query.trim())}'에 맞는 디자인이 없어요</strong></div>`; return; }
   const shown = catFilter === "all" ? list : list.filter(i => i.category === catFilter);
   main.innerHTML = (q ? `<div class="found">'${esc(query.trim())}' 검색 결과 <b>${list.length}</b>개</div>` : "") +
-    `<div class="masonry">${shown.map(i => dcard(i, opts)).join("")}</div>`;
+    `<div class="masonry">${shown.map(i => i.readonly ? anaCard(i) : dcard(i, opts)).join("")}</div>`;
   main.querySelectorAll(".desc").forEach(fit);
 }
 function dcard(i, opts) {
@@ -1359,7 +1469,7 @@ document.addEventListener("error", e => {
   img.replaceWith(ph);
 }, true);
 
-const find = key => items.find(x => keyOf(x) === key);
+const find = key => items.find(x => keyOf(x) === key) || analyses.find(x => keyOf(x) === key);
 
 $("main").addEventListener("change", e => {
   const el = e.target, card = el.closest(".card"); if (!card) return;
@@ -1736,6 +1846,7 @@ const shared = (() => {
   return t;
 })();
 
+loadAnalyses();
 (async () => {
   if (shared) {
     if (/https?:\/\/|(youtube\.com|youtu\.be|instagram\.com|instagr\.am)\//i.test(shared)) {
