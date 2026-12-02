@@ -109,6 +109,7 @@ mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: in
 
 main .wrap { padding-block: 24px 64px; display: grid; gap: 36px; }
 .spacetabs { margin-left: 6px; }
+.designnote { padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--fg); font-size: 14px; line-height: 1.55; }
 /* 분석 카드 + 상세 화면 */
 .badge.ana { background: var(--accent); }
 .dcard.ana .title-ro { font-weight: 700; font-size: 14px; line-height: 1.4; }
@@ -317,7 +318,8 @@ section.shelf { display: grid; gap: 14px; scroll-margin-top: 250px; }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.1-7</span></div>
+    <div class="brand"><h1>링크 서랍</h1><span class="count" id="total"></span><div class="seg spacetabs" id="spaceSeg" role="tablist" aria-label="저장 공간"><button type="button" role="tab" data-space="link" aria-pressed="true">링크</button><button type="button" role="tab" data-space="design" aria-pressed="false">디자인</button></div><span class="syncdot" id="syncDot" data-s="off" title="기기 동기화 상태"><i></i><span id="syncText">동기화 꺼짐</span></span><span class="ver">버전 12.2-1</span></div>
+    <div class="designnote" id="designNote" hidden>디자인 탭에는 <b>Claude가 분석한 디자인</b>만 모여요. 분석받고 싶은 이미지나 링크는 Claude 대화로 보내 주시고, 링크 저장은 <b>링크</b> 탭에서 해 주세요.</div>
     <form class="add" id="addForm">
       <textarea id="links" rows="1" placeholder="유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)"></textarea>
       <div class="addbtns">
@@ -870,6 +872,7 @@ const Sync = {
     out.forEach(normalizeCat);
     const changed = JSON.stringify(out.map(fp)) !== JSON.stringify(items.map(fp));
     items = out; deleted = del;
+    const movedDesign = moveDesignToLinks(items);
     lastFp = new Map(items.map(i => [keyOf(i), fp(i)]));
     let orderChanged = false;
     if (remote.catOrder && (!catOrder || (remote.catOrder.at || 0) > (catOrder.at || 0))) {
@@ -887,7 +890,7 @@ const Sync = {
       hiddenCats = remote.hiddenCats;
       try { localStorage.setItem(KEY + ":hidden", JSON.stringify(hiddenCats)); } catch {}
     }
-    return changed || orderChanged;
+    return changed || orderChanged || movedDesign;
   },
   async run() {
     if (!this.token()) { this.show("off", "동기화 꺼짐"); return; }
@@ -948,6 +951,23 @@ function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } ca
 // 동기화용 변경 기록: 바뀐 링크엔 수정 시각을, 지운 링크엔 삭제 시각을 남김
 const keyOf = i => `${i.space === "design" ? "d:" : ""}${i.platform}:${i.id}`;
 // 예전 직캠 카테고리들은 모두 '음악'으로 (어느 기기에서 왔든)
+// 예전 버전에서 디자인 탭에 저장된 링크는 링크 탭으로 옮김 (다른 기기에서 동기화로 들어와도)
+function moveDesignToLinks(list) {
+  const arr = list || items;
+  let moved = false;
+  for (let k = arr.length - 1; k >= 0; k--) {
+    const it = arr[k];
+    if (it.space !== "design") continue;
+    const oldKey = keyOf(it);
+    try { deleted[oldKey] = Date.now(); } catch {}
+    delete it.space; moved = true;
+    if (arr.some((x, j) => j !== k && keyOf(x) === keyOf(it))) { arr.splice(k, 1); continue; }
+    it.manual = false;
+    it.category = classify(`${it.title || ""} ${it.titleKo || ""} ${it.author || ""} ${it.desc || ""}`, it.ytCat, it);
+    it.updatedAt = Date.now();
+  }
+  return moved;
+}
 const OLD_FANCAM = { "직캠(가로)": "h", "직캠(세로)": "v", "직캠": "" };
 function normalizeCat(i) {
   if (!(i.category in OLD_FANCAM)) return false;
@@ -1056,8 +1076,7 @@ async function addLinks(text) {
   const fresh = [];
   for (const raw of found) {
     let it = parse(raw);
-    if (it) { if (space === "design") it.space = "design"; }
-    else if ((it = parseWeb(raw))) { it.space = "design"; if (space !== "design") toDesign++; }
+    if (!it) it = parseWeb(raw); // 유튜브·인스타가 아닌 사이트도 링크 탭에 저장
     if (!it) { bad++; continue; }
     if (items.some(x => keyOf(x) === keyOf(it)) || fresh.some(x => keyOf(x) === keyOf(it))) { dup++; continue; }
     it.added = Date.now() + added;
@@ -1278,7 +1297,7 @@ $("detail").addEventListener("click", async e => {
 // ---- 디자인 탭: 핀터레스트처럼 사진 위주 바둑판 ----
 function designCategories() { return [...DESIGN_CATS, UNSORTED]; }
 function renderDesign(main, mine, q) {
-  mine = [...analyses, ...mine].sort((a, b) => (b.added || 0) - (a.added || 0));
+  mine = analyses.slice().sort((a, b) => (b.added || 0) - (a.added || 0));
   $("total").textContent = mine.length ? `${mine.length}개` : "";
   const list = mine.filter(i => !q || q.split(/\s+/).every(w => SCOPE_TEXT[scope](i).toLowerCase().includes(w)));
   const opts = designCategories();
@@ -1333,9 +1352,9 @@ document.addEventListener("load", e => {
 function paintSpace() {
   document.querySelectorAll("#spaceSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.space === space)));
   $("platformSeg").hidden = space === "design";
-  $("links").placeholder = space === "design"
-    ? "디자인 참고 링크를 붙여넣으세요 (핀터레스트, 비핸스, 드리블 등 어떤 사이트든)"
-    : "유튜브·인스타 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)";
+  $("addForm").hidden = space === "design";
+  $("designNote").hidden = space !== "design";
+  $("links").placeholder = "유튜브·인스타 등 링크를 붙여넣으세요 (여러 개는 줄바꿈 또는 띄어쓰기로 구분)";
   document.body.dataset.space = space;
 }
 
@@ -1352,14 +1371,14 @@ function fit(el) { el.style.height = "auto"; el.style.height = el.scrollHeight +
 
 function card(i, opts) {
   const key = keyOf(i);
-  const label = i.platform === "yt" ? "YouTube" : "Instagram";
-  const title = i.title || (i.platform === "ig" ? `인스타그램 ${i.kind}` : i.kind === "게시물" ? "유튜브 게시물" : "제목 불러오는 중…");
+  const label = i.platform === "yt" ? "YouTube" : i.platform === "ig" ? "Instagram" : "";
+  const title = i.title || (i.platform === "ig" ? `인스타그램 ${i.kind}` : i.kind === "게시물" ? "유튜브 게시물" : i.platform === "web" && i.webTried ? "제목 없음 (눌러서 입력)" : "제목 불러오는 중…");
   return `<article class="card" data-key="${esc(key)}">
     <button class="x" type="button" data-act="del" aria-label="이 링크 삭제" title="삭제">×</button>
     <a class="thumb${i.kind === "게시물" ? " post" : ""}" href="${esc(i.url)}" target="_blank" rel="noopener">
       ${i.thumb ? `<img src="${esc(i.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback>`
-        : `<span class="ph"${i.platform === "yt" ? ' style="background:var(--yt)"' : ""}>${i.platform === "yt" ? "YouTube" : "Instagram"} ${esc(i.kind)}</span>`}
-      <span class="badge ${i.platform}">${label} ${esc(i.kind)}</span>
+        : `<span class="ph"${i.platform === "yt" ? ' style="background:var(--yt)"' : i.platform === "web" ? ' style="background:linear-gradient(135deg,var(--accent),#8a5cf6)"' : ""}>${i.platform === "web" ? esc(i.kind) : `${label} ${esc(i.kind)}`}</span>`}
+      <span class="badge ${i.platform}">${i.platform === "web" ? esc(i.kind) : `${label} ${esc(i.kind)}`}</span>
     </a>
     <div class="body">
       <textarea class="title" rows="2" data-act="title" aria-label="제목 (클릭해서 수정)" placeholder="${esc(title)}">${esc(i.title)}</textarea>
@@ -1832,10 +1851,7 @@ try {
     localStorage.setItem(KEY + ":rules", "ai2");
   }
 } catch {}
-for (const it of items) if (it.space === "design" && !DESIGN_CATS.includes(it.category)) {
-  const g = designShapeGuess(it); const c = g || UNSORTED;
-  if (it.category !== c) { it.category = c; it.manual = false; changed = true; }
-}
+if (moveDesignToLinks()) changed = true;
 try {
   if (localStorage.getItem(KEY + ":fancam") !== "2") {
     for (const it of items) if (normalizeCat(it)) changed = true;
